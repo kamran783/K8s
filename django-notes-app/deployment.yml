@@ -1,0 +1,21 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: notes-deployment
+  namespace: notes-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notes
+  template:
+    metadata:
+      labels:
+        app: notes
+    spec:
+      containers:
+      - name: notes-deployment
+        image: kamranahmed22/django_notes_app
+        ports:
+        - containerPort: 8000
+

@@ -1,0 +1,12 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: service
+  namespace: notes-ns
+spec:
+  selector:
+    app: notes
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000 
